@@ -1,21 +1,13 @@
 Welcome to Network Programming course !
 
-# Subnet Calculator Tool (`subnet_calc_extension_b.py`)
+## Testing and Output Explanation
 
-## What the Program Does
-`subnet_calc_extension_b.py` is an interactive command-line IPv4 subnetting and lookup utility that runs in a loop until you choose to exit[cite: 1]:
+The DNS Lookup Utility was tested using three valid domain names (python.org, mozilla.org and cloudflare.com), as well as a non-existent domain (`this-domain-should-not-exist.invalid`).
 
-- **Parent Network Analysis:** Accepts an IPv4 CIDR input (using `strict=False` so host addresses are automatically resolved to their network boundary), enforces a minimum prefix of `/16`, and prints the network address, subnet mask, broadcast address, usable host range, and host count (including special handling for `/31` RFC 3021 and `/32` single-host prefixes)[cite: 1].
-- **Subnet Generation:** Prompts for a desired subnet count (greater than `1` and within available host bits), rounds up to the next power of 2 to calculate the new prefix length, and lists each subnet's network address, usable host range, and broadcast address (display capped at `256` subnets to avoid terminal lag)[cite: 1].
-- **IP-to-Subnet Lookup:** Lets you enter IPv4 addresses (or `skip`) to verify membership in the parent network and identify which subnet they belong to, along with its address type (`Network Address`, `Broadcast Address`, or `Usable Host Address`)[cite: 1].
-- **Multi-Network Loop:** Prompts whether to analyze another network (`y`/`n`) before exiting[cite: 1].
+For valid domain names, the program successfully retrieves and displays the available A, AAAA, CNAME, NS and MX records. Each record provides different information, such as IP addresses, domain aliases, authoritative name servers and mail servers. If a particular record is unavailable, the program displays a message indicating that no record was found.
 
-## What It Needs
-- **Python 3** (uses `ipaddress` and `math` from the Python standard library; no third-party packages or `pip` installs required)[cite: 1].
-- **Terminal / Console access** supporting standard interactive `input()` prompts[cite: 1].
+For invalid or non-existent domain names, the program displays an error message when the DNS lookup fails, demonstrating its ability to handle unsuccessful queries.
 
-## Exact Commands to Run It
+The program was also tested using both the default DNS server and Google's public DNS server (8.8.8.8). The query time for each record was displayed in milliseconds, allowing us to compare the response times between the two DNS servers.
 
-### Linux / macOS
-```bash
-python3 subnet_calc_extension_b.py
+Both the command-line and graphical versions were tested to ensure that they produce the expected DNS lookup results.
