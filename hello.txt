@@ -1,3 +1,13 @@
 Welcome to Network Programming course !
 
-hello
+## Testing and Output Explanation
+
+The DNS Lookup Utility was tested using three valid domain names (python.org, mozilla.org and cloudflare.com), as well as a non-existent domain (`this-domain-should-not-exist.invalid`).
+
+For valid domain names, the program successfully retrieves and displays the available A, AAAA, CNAME, NS and MX records. Each record provides different information, such as IP addresses, domain aliases, authoritative name servers and mail servers. If a particular record is unavailable, the program displays a message indicating that no record was found.
+
+For invalid or non-existent domain names, the program displays an error message when the DNS lookup fails, demonstrating its ability to handle unsuccessful queries.
+
+The program was also tested using both the default DNS server and Google's public DNS server (8.8.8.8). The query time for each record was displayed in milliseconds, allowing us to compare the response times between the two DNS servers.
+
+Both the command-line and graphical versions were tested to ensure that they produce the expected DNS lookup results.
